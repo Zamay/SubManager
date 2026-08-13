@@ -1,4 +1,4 @@
-// PocketBase record types for Zublo
+// PocketBase record types for SubManager
 
 export interface User {
   id: string;

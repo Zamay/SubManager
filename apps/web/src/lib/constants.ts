@@ -5,13 +5,13 @@
 
 /** localStorage keys used across the application. */
 export const LS_KEYS = {
-  LANGUAGE: "zublo_language",
-  COLOR_THEME: "zublo_color_theme",
+  LANGUAGE: "submanager_language",
+  COLOR_THEME: "submanager_color_theme",
   /** Returns the trusted-device key for a given user (TOTP remember-device). */
   totpTrusted: (userId: string) => `totp_trusted_${userId}`,
 } as const;
 
 /** sessionStorage keys used across the application. */
 export const SS_KEYS = {
-  TOTP_LOGIN_CHALLENGE: "zublo_totp_login_challenge",
+  TOTP_LOGIN_CHALLENGE: "submanager_totp_login_challenge",
 } as const;

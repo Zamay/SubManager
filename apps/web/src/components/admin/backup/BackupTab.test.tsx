@@ -74,7 +74,7 @@ describe("BackupTab", () => {
       expect(mockResponse.blob).toHaveBeenCalled();
       expect(createObjectURL).toHaveBeenCalledWith(mockBlob);
       expect(mockAnchor.href).toBe("blob:test-url");
-      expect(mockAnchor.download).toMatch(/zublo-backup-\d{4}-\d{2}-\d{2}\.db/);
+      expect(mockAnchor.download).toMatch(/submanager-backup-\d{4}-\d{2}-\d{2}\.db/);
       expect(clickMock).toHaveBeenCalled();
       expect(revokeObjectURL).toHaveBeenCalledWith("blob:test-url");
     });

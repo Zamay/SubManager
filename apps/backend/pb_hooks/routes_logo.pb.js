@@ -103,7 +103,7 @@ routerAdd("GET", "/api/logo_fetch", (e) => {
       url,
       method: "GET",
       headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; Zublo/1.0)",
+        "User-Agent": "Mozilla/5.0 (compatible; SubManager/1.0)",
         "Accept": "image/*,*/*;q=0.8",
       },
     });

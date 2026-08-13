@@ -39,7 +39,7 @@ cronAdd("updateExchange", "0 0,12 * * *", () => {
 
         const mainEurRate = eurRates[mainCode];
         if (!mainEurRate) {
-          console.log("[Zublo] updateExchange: unknown main currency '" + mainCode + "' for user " + userId);
+          console.log("[SubManager] updateExchange: unknown main currency '" + mainCode + "' for user " + userId);
           continue;
         }
 
@@ -71,10 +71,10 @@ cronAdd("updateExchange", "0 0,12 * * *", () => {
           }
         } catch (_) {}
 
-        console.log("[Zublo] updateExchange: updated rates for user " + userId + " (base: " + mainCode + ")");
+        console.log("[SubManager] updateExchange: updated rates for user " + userId + " (base: " + mainCode + ")");
       }
     } catch (err) {
-      console.log("[Zublo] updateExchange error:", err);
+      console.log("[SubManager] updateExchange error:", err);
     }
   }
 });

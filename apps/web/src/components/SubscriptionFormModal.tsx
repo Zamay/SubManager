@@ -427,12 +427,10 @@ export function SubscriptionFormModal({
             </div>
           )}
 
-          {watchedInactive && (
-            <div className="space-y-2">
-              <Label>{t("cancellation_date")}</Label>
-              <Input type="date" {...register("cancellation_date")} />
-            </div>
-          )}
+          <div className="space-y-2">
+            <Label>{t("cancellation_date")}</Label>
+            <Input type="date" {...register("cancellation_date")} />
+          </div>
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>

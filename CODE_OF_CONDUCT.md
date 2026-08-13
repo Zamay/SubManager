@@ -2,7 +2,7 @@
 
 ## Our Standard
 
-Zublo is committed to a respectful, technically rigorous, and harassment-free community. Contributors should aim to make collaboration easier, not harder.
+SubManager is committed to a respectful, technically rigorous, and harassment-free community. Contributors should aim to make collaboration easier, not harder.
 
 ## Expected Behavior
 

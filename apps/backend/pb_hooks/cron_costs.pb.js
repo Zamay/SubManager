@@ -75,6 +75,6 @@ cronAdd("storeYearlyCost", "0 3 1 * *", () => {
     }
   }
 
-  console.log("[Zublo] storeYearlyCost: snapshot saved for " + year + "/" + month);
+  console.log("[SubManager] storeYearlyCost: snapshot saved for " + year + "/" + month);
 });
 

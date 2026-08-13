@@ -25,8 +25,8 @@ routerAdd("POST", "/api/notifications/test", (e) => {
     return e.json(500, { error: "Failed to load config" });
   }
 
-  const title = "🔔 Zublo — Test Notification";
-  const message = "This is a test notification from Zublo.";
+  const title = "🔔 SubManager — Test Notification";
+  const message = "This is a test notification from SubManager.";
 
   try {
     switch (provider) {
@@ -106,7 +106,7 @@ routerAdd("POST", "/api/notifications/test", (e) => {
         const toEmail = config.getString("email_to");
         if (!toEmail) return e.json(400, { error: "Destination email not configured" });
         const msg = new MailerMessage({
-          from: { address: $app.settings().meta.senderAddress || "noreply@zublo.app" },
+          from: { address: $app.settings().meta.senderAddress || "noreply@submanager.app" },
           to: [{ address: toEmail }],
           subject: title,
           html: "<p>" + message + "</p>",

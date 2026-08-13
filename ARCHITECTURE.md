@@ -1,6 +1,6 @@
 # Architecture
 
-This document is the high-level architectural reference for the entire Zublo repository.
+This document is the high-level architectural reference for the entire SubManager repository.
 
 Use it when you need to understand:
 
@@ -13,7 +13,7 @@ For frontend-specific conventions and page composition rules, also read [apps/we
 
 ## System Summary
 
-Zublo is a compact full-stack application built around a simple deployment model:
+SubManager is a compact full-stack application built around a simple deployment model:
 
 - a React web frontend
 - a PocketBase runtime
@@ -309,7 +309,7 @@ For a new contributor:
 
 ## Final Principle
 
-Zublo should remain small enough to understand as a product, not just as a collection of files.
+SubManager should remain small enough to understand as a product, not just as a collection of files.
 
 That means:
 

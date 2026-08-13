@@ -1,7 +1,7 @@
 /// <reference path="../pb_data/types.d.ts" />
 
 /**
- * Zublo — Schema Migration
+ * SubManager — Schema Migration
  *
  * Creates all 15 collections in three phases:
  *   Phase 1: Create collections without relation fields (permissive rules)
@@ -328,7 +328,7 @@ migrate(
       app.save(col);
     }
 
-    console.log("[Zublo] Schema created: 15 collections with relations and access rules");
+    console.log("[SubManager] Schema created: 15 collections with relations and access rules");
   },
 
   // DOWN — revert

@@ -61,10 +61,10 @@ routerAdd("GET", "/api/calendar/ical", function(e) {
   // Build iCalendar output
   let ical = "BEGIN:VCALENDAR\r\n";
   ical += "VERSION:2.0\r\n";
-  ical += "PRODID:-//Zublo//Subscription Tracker//EN\r\n";
+  ical += "PRODID:-//SubManager//Subscription Tracker//EN\r\n";
   ical += "CALSCALE:GREGORIAN\r\n";
   ical += "METHOD:PUBLISH\r\n";
-  ical += "X-WR-CALNAME:Zublo Subscriptions\r\n";
+  ical += "X-WR-CALNAME:SubManager Subscriptions\r\n";
 
   for (const sub of subs) {
     const nextPayment = sub.get("next_payment");
@@ -88,7 +88,7 @@ routerAdd("GET", "/api/calendar/ical", function(e) {
   ical += "END:VCALENDAR\r\n";
 
   e.response.header().set("Content-Type", "text/calendar; charset=utf-8");
-  e.response.header().set("Content-Disposition", "attachment; filename=zublo.ics");
+  e.response.header().set("Content-Disposition", "attachment; filename=submanager.ics");
   return e.string(200, ical);
 });
 

@@ -546,7 +546,7 @@ describe("SubscriptionFormModal", () => {
     expect(screen.getByText("notify_days_before")).toBeInTheDocument();
   });
 
-  it("cancellation_date field is hidden when inactive is false (default state)", () => {
+  it("cancellation_date field is always visible", () => {
     render(
       <SubscriptionFormModal
         sub={null}
@@ -559,8 +559,7 @@ describe("SubscriptionFormModal", () => {
         onSaved={vi.fn()}
       />,
     );
-    // Default watchedInactive=false -> cancellation_date should NOT be rendered
-    expect(screen.queryByText("cancellation_date")).not.toBeInTheDocument();
+    expect(screen.getByText("cancellation_date")).toBeInTheDocument();
   });
 
   it("auto_mark_paid toggle is hidden when authUser.payment_tracking is falsy", () => {

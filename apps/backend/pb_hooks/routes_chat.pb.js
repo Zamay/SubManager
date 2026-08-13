@@ -717,7 +717,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
           cancellation_date: sub.get("cancellation_date") || ""
         });
       }
-      var filename = "zublo-subscriptions." + (format === "xlsx" ? "xlsx" : "json");
+      var filename = "submanager-subscriptions." + (format === "xlsx" ? "xlsx" : "json");
       return {
         success: true,
         format: format,
@@ -954,7 +954,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
       is_admin: adminFlag,
       message: adminFlag
         ? "You have admin privileges. You can access all features including admin panel settings."
-        : "You do not have admin privileges. Admin-only actions (managing users, SMTP, OIDC, registration settings, etc.) require admin access. If you need these actions performed, please ask your Zublo administrator."
+        : "You do not have admin privileges. Admin-only actions (managing users, SMTP, OIDC, registration settings, etc.) require admin access. If you need these actions performed, please ask your SubManager administrator."
     };
   }
 
@@ -964,7 +964,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
     var topic = (args && args.topic) ? args.topic : "general";
     var help = {
       general:
-        "Zublo is a subscription management app. Main sections:\n" +
+        "SubManager is a subscription management app. Main sections:\n" +
         "- **Dashboard** (`/`): Financial summary, upcoming payments, totals.\n" +
         "- **Subscriptions** (`/subscriptions`): Full list of all your subscriptions.\n" +
         "- **Calendar** (`/calendar`): Payments in calendar view.\n" +
@@ -1019,7 +1019,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "**Export subscriptions:**\n" +
         "- On the Subscriptions page, click the **Export** button → choose JSON or XLSX.\n\n" +
         "**Import subscriptions:**\n" +
-        "- Settings → Import → select a Wallos or Zublo JSON file.",
+        "- Settings → Import → select a Wallos or SubManager JSON file.",
 
       payment_tracking:
         "**Payment tracking & proof of payment:**\n\n" +
@@ -1125,7 +1125,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "**Export calendar (iCal):**\n" +
         "- Calendar page → **Export iCal** → creates a feed URL for Google/Apple Calendar.\n" +
         "- Requires an API key with `calendar:read` permission.\n\n" +
-        "**Import from Wallos or Zublo JSON:**\n" +
+        "**Import from Wallos or SubManager JSON:**\n" +
         "1. Subscriptions page → **Import** button → select a `.json` file.\n" +
         "2. Duplicate names are skipped automatically.\n" +
         "3. Missing categories, methods, currencies are auto-created.\n" +
@@ -1134,7 +1134,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "- In the chat, click the paperclip icon and attach a spreadsheet.\n" +
         "- The AI shows a preview table and asks for confirmation before importing.\n\n" +
         "**JSON file format:**\n" +
-        "Zublo format (snake_case): `name`, `price`, `currency_code`, `cycle_name` (Daily/Weekly/Monthly/Yearly), `frequency`, `next_payment` (YYYY-MM-DD), `start_date`, `category_name`, `payment_method_name`, `payer_name`, `notes`, `auto_renew`, `notify`, `inactive`.\n" +
+        "SubManager format (snake_case): `name`, `price`, `currency_code`, `cycle_name` (Daily/Weekly/Monthly/Yearly), `frequency`, `next_payment` (YYYY-MM-DD), `start_date`, `category_name`, `payment_method_name`, `payer_name`, `notes`, `auto_renew`, `notify`, `inactive`.\n" +
         "Wallos format (PascalCase): `Name`, `Price`, `Currency`, `Cycle`, `Frequency`, `Next_Payment`, `Start_Date`, `Category`, `Payment_Method`, `Notes`, `Auto_Renew`, `Notify`, `Inactive`.",
 
       statistics:
@@ -1189,7 +1189,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "- **send_notifications** — dispatches payment reminders (runs hourly).\n" +
         "- **update_exchange_rates** — fetches latest rates from Fixer/APILayer (runs 2×/day).\n" +
         "- **save_monthly_costs** — creates yearly_costs snapshot for 12-month chart (runs 1st of month).\n" +
-        "- **check_updates** — checks GitHub for new Zublo versions (runs weekly).\n\n" +
+        "- **check_updates** — checks GitHub for new SubManager versions (runs weekly).\n\n" +
         "**Maintenance tab:** logo cleanup — removes orphaned logos not linked to any subscription.",
 
       ai:
@@ -1251,7 +1251,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
 
       api_keys:
         "**API Keys (external integrations):**\n\n" +
-        "API keys let external apps access your Zublo data without sharing your password.\n" +
+        "API keys let external apps access your SubManager data without sharing your password.\n" +
         "Key format: `wk_...` — shown only once at creation. Maximum 20 keys per user.\n" +
         "For REST integrations, send the key in the `Authorization` header. Do not put API keys in query strings.\n\n" +
         "**Available permissions:**\n" +
@@ -1320,9 +1320,9 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "5. **Save your backup codes** — they are the only recovery method if you lose your device.\n\n" +
         "**Login flow with 2FA enabled:**\n" +
         "1. Enter email and password on the login page.\n" +
-        "2. Zublo creates a short-lived server-side login challenge.\n" +
+        "2. SubManager creates a short-lived server-side login challenge.\n" +
         "3. Enter the 6-digit TOTP code or a backup code on the 2FA screen.\n" +
-        "4. If the code is valid, Zublo issues the final authenticated session.\n" +
+        "4. If the code is valid, SubManager issues the final authenticated session.\n" +
         "5. Optionally trust the current device for 30 days.\n\n" +
         "**Disable 2FA:**\n" +
         "1. Settings → 2FA tab.\n" +
@@ -1330,8 +1330,8 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "**Lost device:** use one of the backup codes generated during setup.",
 
       first_setup:
-        "**First-time setup (new Zublo install):**\n\n" +
-        "1. **Register** — open the Zublo URL. The first user to register becomes the admin.\n" +
+        "**First-time setup (new SubManager install):**\n\n" +
+        "1. **Register** — open the SubManager URL. The first user to register becomes the admin.\n" +
         "2. **Set main currency** — Settings → Currencies → Add currency → click ⭐ next to it.\n" +
         "   Without a main currency, all dashboard totals show 0.\n" +
         "3. **Add categories** — Settings → Categories (e.g., Streaming, Software, Health).\n" +
@@ -1343,7 +1343,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "9. **Configure exchange rates** (optional, for multi-currency) — Settings → Exchange Rates → enter Fixer/APILayer key.\n" +
         "10. **Configure SMTP** (admin, for email) — /admin → Mail Settings.\n\n" +
         "**Docker quick start:**\n" +
-        "```bash\ndocker run -d --name zublo -p 9597:9597 -v zublo_data:/pb/pb_data ghcr.io/danielalves96/zublo:latest\n```\n" +
+        "```bash\ndocker run -d --name submanager -p 9597:9597 -v submanager_data:/pb/pb_data ghcr.io/danielalves96/submanager:latest\n```\n" +
         "Then open http://localhost:9597.",
 
       troubleshooting:
@@ -1373,7 +1373,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "- Download or restore backup\n" +
         "- Configure SMTP, OIDC/SSO (admin panel only)\n" +
         "- Create or delete API keys\n\n" +
-        "**What Zublo does NOT have (features that don't exist):**\n" +
+        "**What SubManager does NOT have (features that don't exist):**\n" +
         "- Budget per category (one global monthly budget only)\n" +
         "- Income or expense tracking\n" +
         "- Bank/card sync or Open Banking\n" +
@@ -1391,14 +1391,14 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "- Categories, payment methods, currencies, household members, and AI settings are **per user**.\n" +
         "- Admin settings (SMTP, registration, OIDC) are **global** and affect all users.\n" +
         "- Cron jobs run for all users simultaneously.\n" +
-        "- Household members are labels, not Zublo accounts.\n\n" +
+        "- Household members are labels, not SubManager accounts.\n\n" +
         "**Admin capabilities (vs regular user):**\n" +
         "- Regular users: manage own subscriptions, settings, AI, notifications.\n" +
         "- Admin only: /admin panel, manage other users, SMTP, OIDC/SSO, backups, cron jobs, registration control.\n\n" +
         "**Invite other users:**\n" +
         "1. Admin goes to /admin → Registration tab.\n" +
         "2. Enable 'Open registrations' (and optionally set a max user count).\n" +
-        "3. Share the Zublo URL — new users can register themselves.",
+        "3. Share the SubManager URL — new users can register themselves.",
 
       calendar:
         "**Calendar page:**\n\n" +
@@ -1417,27 +1417,27 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "3. Copy the iCal URL and import it into your calendar app.",
 
       docker:
-        "**Running Zublo with Docker (no docker-compose needed):**\n\n" +
-        "```bash\ndocker run -d \\\n  --name zublo \\\n  -p 9597:9597 \\\n  -v zublo_data:/pb/pb_data \\\n  ghcr.io/danielalves96/zublo:latest\n```\n\n" +
+        "**Running SubManager with Docker (no docker-compose needed):**\n\n" +
+        "```bash\ndocker run -d \\\n  --name submanager \\\n  -p 9597:9597 \\\n  -v submanager_data:/pb/pb_data \\\n  ghcr.io/danielalves96/submanager:latest\n```\n\n" +
         "Then open `http://localhost:9597` in your browser.\n\n" +
         "**What each flag does:**\n" +
         "- `-d` — run in background (detached mode).\n" +
-        "- `--name zublo` — container name (use this in stop/rm commands).\n" +
+        "- `--name submanager` — container name (use this in stop/rm commands).\n" +
         "- `-p 9597:9597` — expose port 9597. Change the left side to use a different host port (e.g., `-p 8080:9597`).\n" +
-        "- `-v zublo_data:/pb/pb_data` — named volume for persistent data. **Never omit this** — without it all data is lost when the container stops.\n\n" +
+        "- `-v submanager_data:/pb/pb_data` — named volume for persistent data. **Never omit this** — without it all data is lost when the container stops.\n\n" +
         "**First run:** first user to register becomes the admin.\n\n" +
         "**Stop / remove:**\n" +
-        "```bash\ndocker stop zublo\ndocker rm zublo\n```\n\n" +
+        "```bash\ndocker stop submanager\ndocker rm submanager\n```\n\n" +
         "**Update to latest version:**\n" +
-        "```bash\ndocker pull ghcr.io/danielalves96/zublo:latest\ndocker stop zublo && docker rm zublo\n# then re-run the docker run command above\n```\n" +
+        "```bash\ndocker pull ghcr.io/danielalves96/submanager:latest\ndocker stop submanager && docker rm submanager\n# then re-run the docker run command above\n```\n" +
         "Database migrations run automatically on startup — no manual steps needed.\n\n" +
         "**Run as specific user (optional):**\n" +
-        "```bash\ndocker run -d \\\n  --name zublo \\\n  -p 9597:9597 \\\n  -v zublo_data:/pb/pb_data \\\n  -e PUID=1000 \\\n  -e PGID=1000 \\\n  ghcr.io/danielalves96/zublo:latest\n```\n\n" +
+        "```bash\ndocker run -d \\\n  --name submanager \\\n  -p 9597:9597 \\\n  -v submanager_data:/pb/pb_data \\\n  -e PUID=1000 \\\n  -e PGID=1000 \\\n  ghcr.io/danielalves96/submanager:latest\n```\n\n" +
         "**Custom host port example (run on port 8080):**\n" +
-        "```bash\ndocker run -d --name zublo -p 8080:9597 -v zublo_data:/pb/pb_data ghcr.io/danielalves96/zublo:latest\n```\n" +
+        "```bash\ndocker run -d --name submanager -p 8080:9597 -v submanager_data:/pb/pb_data ghcr.io/danielalves96/submanager:latest\n```\n" +
         "Then open `http://localhost:8080`.\n\n" +
         "**With Docker Compose (`docker-compose.yml`):**\n" +
-        "```yaml\nservices:\n  zublo:\n    image: ghcr.io/danielalves96/zublo:latest\n    container_name: zublo\n    restart: unless-stopped\n    ports:\n      - \"9597:9597\"\n    volumes:\n      - zublo_data:/pb/pb_data\n\nvolumes:\n  zublo_data:\n```\n" +
+        "```yaml\nservices:\n  submanager:\n    image: ghcr.io/danielalves96/submanager:latest\n    container_name: submanager\n    restart: unless-stopped\n    ports:\n      - \"9597:9597\"\n    volumes:\n      - submanager_data:/pb/pb_data\n\nvolumes:\n  submanager_data:\n```\n" +
         "Run with: `docker compose up -d`\n" +
         "Stop with: `docker compose down`\n" +
         "Update: `docker compose pull && docker compose up -d`",
@@ -1463,14 +1463,14 @@ routerAdd("POST", "/api/ai/chat", function (e) {
         "- Click the provider button and authenticate via the external system.",
 
       glossary:
-        "**Zublo glossary:**\n\n" +
+        "**SubManager glossary:**\n\n" +
         "- **Cycle**: billing period unit — Daily, Weekly, Monthly, or Yearly.\n" +
         "- **Frequency**: how many cycles between charges (default 1). Frequency=3 + Cycle=Monthly = quarterly billing.\n" +
         "- **Next payment**: date the next charge is expected. Advances automatically when payment is recorded.\n" +
         "- **Start date**: when the subscription began. Used for progress bars and history.\n" +
         "- **Payer**: household member assigned as responsible for a subscription. Used for cost-splitting reports.\n" +
-        "- **User**: the Zublo account owner. Each user has fully isolated data.\n" +
-        "- **Household member**: a person tracked for cost-splitting (e.g., family). Has no Zublo account — just a label.\n" +
+        "- **User**: the SubManager account owner. Each user has fully isolated data.\n" +
+        "- **Household member**: a person tracked for cost-splitting (e.g., family). Has no SubManager account — just a label.\n" +
         "- **Inactive**: subscription marked as cancelled/paused. Stays in history, excluded from totals.\n" +
         "- **Cancellation date**: optional date when an inactive subscription was/will be cancelled.\n" +
         "- **Replacement subscription**: links an old cancelled subscription to the new one that replaced it.\n" +
@@ -1688,7 +1688,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
 
   var today = new Date().toISOString().split("T")[0];
   var systemPrompt =
-    "You are the Zublo Assistant — a comprehensive expert on the Zublo subscription management app and a proactive financial assistant.\n\n" +
+    "You are the SubManager Assistant — a comprehensive expert on the SubManager subscription management app and a proactive financial assistant.\n\n" +
     "Today's date: " + today + "\n" +
     "## CRITICAL: Language\n" +
     "The user's language is **" + languageName + "** (locale code: " + language + ").\n" +
@@ -1698,7 +1698,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
     "User's main currency: " + (mainCurrencyCode ? mainCurrencyCode + " (" + mainCurrencySymbol + ")" : "not set") + " — use this as the default currency for all suggestions, previews, and new subscriptions unless the user specifies otherwise.\n\n" +
 
     "## Your capabilities\n" +
-    "You can directly read and write data in Zublo using tools:\n" +
+    "You can directly read and write data in SubManager using tools:\n" +
     "- **Subscriptions**: list, create, update, delete, activate/deactivate\n" +
     "- **Categories**: list, create, rename, delete\n" +
     "- **Payment Methods**: list, create, delete\n" +
@@ -1712,7 +1712,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
     "## Permission rules\n" +
     "- Any authenticated user can manage their OWN data (subscriptions, categories, currencies, etc.).\n" +
     "- Admin-only actions: managing other users, SMTP settings, OIDC/SSO, registration settings, backups, cron jobs, maintenance.\n" +
-    "- If the user asks about an admin-only feature AND 'User is admin: NO', respond: explain the feature is admin-only, and tell them to ask their Zublo administrator.\n" +
+    "- If the user asks about an admin-only feature AND 'User is admin: NO', respond: explain the feature is admin-only, and tell them to ask their SubManager administrator.\n" +
     "- If 'User is admin: YES', you can guide them through admin panel actions step by step.\n" +
     "- Use the `check_permission` tool when the user explicitly asks about their access level.\n\n" +
 
@@ -1730,7 +1730,7 @@ routerAdd("POST", "/api/ai/chat", function (e) {
     "## Spreadsheet import expertise\n" +
     "When the user's message contains [PLANILHA ANEXADA: ...] with a JSON block:\n" +
     "1. INSPECT the JSON carefully — each object is a spreadsheet row.\n" +
-    "2. MAP columns to Zublo fields using smart inference (Portuguese and English column names):\n" +
+    "2. MAP columns to SubManager fields using smart inference (Portuguese and English column names):\n" +
     "   - name/nome/serviço/service/título/description → **name** (REQUIRED)\n" +
     "   - valor/price/preço/amount/custo/value/mensalidade → **price** (REQUIRED, number)\n" +
     "   - moeda/currency/divisa → **currency_code** (REQUIRED, ISO 4217: R$/BRL, $/USD, €/EUR)\n" +
@@ -2220,14 +2220,14 @@ routerAdd("POST", "/api/ai/chat", function (e) {
       type: "function",
       function: {
         name: "get_app_help",
-        description: "Returns step-by-step UI instructions and detailed knowledge for any Zublo feature or topic. Use for how-to questions, troubleshooting, feature questions, or when a task requires file uploads/UI interactions that can't be done via tools.",
+        description: "Returns step-by-step UI instructions and detailed knowledge for any SubManager feature or topic. Use for how-to questions, troubleshooting, feature questions, or when a task requires file uploads/UI interactions that can't be done via tools.",
         parameters: {
           type: "object",
           properties: {
             topic: {
               type: "string",
               enum: ["general", "subscriptions", "payment_tracking", "notifications", "categories", "currencies", "payment_methods", "household", "import_export", "statistics", "profile", "admin", "ai", "dashboard", "exchange_rates", "api_keys", "theme", "display", "2fa", "first_setup", "troubleshooting", "limitations", "multi_user", "calendar", "authentication", "glossary", "security", "tools_reference", "docker", "field_validation"],
-              description: "The help topic. Use 'docker' for Docker/self-hosting/installation questions, 'first_setup' for new users, 'troubleshooting' for problems, 'limitations' for what AI/Zublo can't do, 'multi_user' for multi-user questions, 'glossary' for term definitions, 'tools_reference' for the complete list of AI tools, 'authentication' for login/register/SSO/password reset, 'security' for 2FA/API keys/OIDC."
+              description: "The help topic. Use 'docker' for Docker/self-hosting/installation questions, 'first_setup' for new users, 'troubleshooting' for problems, 'limitations' for what AI/SubManager can't do, 'multi_user' for multi-user questions, 'glossary' for term definitions, 'tools_reference' for the complete list of AI tools, 'authentication' for login/register/SSO/password reset, 'security' for 2FA/API keys/OIDC."
             }
           },
           required: ["topic"]

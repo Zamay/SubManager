@@ -1,5 +1,5 @@
 {
-  "app_name": "Zublo",
+  "app_name": "SubManager",
   "meta_subtitle": "Zelf-gehoste abonnementen met ingebouwde AI.",
   "meta_description": "Houd terugkerende betalingen bij, beheer abonnementen en gebruik ingebouwde AI-workflows met een zelfgehoste Docker-first-app.",
   "login": "Inloggen",
@@ -608,9 +608,9 @@
   "reset_email_enter": "Voer uw e-mailadres in om een link voor wachtwoordherstel te ontvangen.",
   "reset_email_sent": "Herstel-e-mail verzonden! Controleer uw inbox.",
   "chat": "Chatten",
-  "chat.title": "Zublo AI-chat",
+  "chat.title": "SubManager AI-chat",
   "chat.subtitle": "Uw intelligente financiële assistent",
-  "chat.welcome": "Hoi! Ik ben de Zublo Assistent — jouw expert op het gebied van alles in deze app.\n\nIk kan **uw gegevens rechtstreeks beheren**: abonnementen, categorieën, betaalmethoden, leden van het huishouden en valuta's maken, bewerken of verwijderen.\n\nIk kan ook vragen beantwoorden, uitgavenrapporten genereren en u stap voor stap door de functies leiden. Hoe kan ik je vandaag helpen?",
+  "chat.welcome": "Hoi! Ik ben de SubManager Assistent — jouw expert op het gebied van alles in deze app.\n\nIk kan **uw gegevens rechtstreeks beheren**: abonnementen, categorieën, betaalmethoden, leden van het huishouden en valuta's maken, bewerken of verwijderen.\n\nIk kan ook vragen beantwoorden, uitgavenrapporten genereren en u stap voor stap door de functies leiden. Hoe kan ik je vandaag helpen?",
   "chat.placeholder": "Vraag mij alles of vraag een actie aan...",
   "chat.new_conversation": "Nieuw gesprek",
   "chat.ai_thinking": "AI denkt...",

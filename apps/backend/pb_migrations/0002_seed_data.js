@@ -1,7 +1,7 @@
 /// <reference path="../pb_data/types.d.ts" />
 
 /**
- * Zublo — Seed Data Migration
+ * SubManager — Seed Data Migration
  *
  * Populates static lookup data:
  * - 4 cycles (Daily, Weekly, Monthly, Yearly)
@@ -88,7 +88,7 @@ migrate(
     settings.set("smtp_encryption", "tls");
     app.save(settings);
 
-    console.log("[Zublo] Seed data: 4 cycles, 29 frequencies, 1 admin_settings");
+    console.log("[SubManager] Seed data: 4 cycles, 29 frequencies, 1 admin_settings");
   },
 
   // DOWN

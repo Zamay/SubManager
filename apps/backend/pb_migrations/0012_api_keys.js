@@ -44,7 +44,7 @@ migrate(
     }));
     app.save(apiKeysCol);
 
-    console.log("[Zublo] Migration 0012: api_keys collection created");
+    console.log("[SubManager] Migration 0012: api_keys collection created");
   },
 
   // DOWN

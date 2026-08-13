@@ -136,7 +136,7 @@ routerAdd("POST", "/api/ai/generate", (e) => {
   const language = user.get("language") || "en";
 
   const systemPrompt =
-    "You are a financial advisor AI assistant for a subscription management app called Zublo. " +
+    "You are a financial advisor AI assistant for a subscription management app called SubManager. " +
     "Analyze the user's subscriptions and provide 3-7 actionable recommendations to save money. " +
     "Each recommendation should have a title, description, and estimated savings amount. " +
     "Consider: duplicate services, cheaper alternatives, bundling opportunities, " +

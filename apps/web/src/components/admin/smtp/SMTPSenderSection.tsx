@@ -38,7 +38,7 @@ export function SMTPSenderSection({
             {t("smtp_from_name")}
           </Label>
           <Input
-            placeholder="Zublo"
+            placeholder="SubManager"
             value={form.senderName}
             onChange={(e) => setField("senderName", e.target.value)}
             className="bg-muted/50 rounded-xl"

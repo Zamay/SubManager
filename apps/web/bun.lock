@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "zublo",
+      "name": "submanager",
       "dependencies": {
         "@hello-pangea/dnd": "^16.6.0",
         "@hookform/resolvers": "^5.2.2",

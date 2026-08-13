@@ -80,11 +80,11 @@ routerAdd("POST", "/api/admin/smtp/test", (e) => {
 
     const message = new MailerMessage({
       from: {
-        address: s.meta.senderAddress || "noreply@zublo.app",
-        name: s.meta.senderName || "Zublo",
+        address: s.meta.senderAddress || "noreply@submanager.app",
+        name: s.meta.senderName || "SubManager",
       },
       to: [{ address: toEmail }],
-      subject: "Zublo — SMTP Test",
+      subject: "SubManager — SMTP Test",
       html: "<p>Your SMTP configuration is working correctly. 🎉</p>",
     });
 
@@ -125,7 +125,7 @@ routerAdd("GET", "/api/db/backup", (e) => {
 
   try {
     const dbPath = $app.dataDir() + "/data.db";
-    const filename = "zublo-backup-" + new Date().toISOString().split("T")[0] + ".db";
+    const filename = "submanager-backup-" + new Date().toISOString().split("T")[0] + ".db";
     const data = $os.readFile(dbPath);
 
     e.response.header().set("Content-Type", "application/octet-stream");

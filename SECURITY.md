@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Zublo is currently maintained as a rolling project. Security fixes are expected to land on the default branch and in the latest published container image.
+SubManager is currently maintained as a rolling project. Security fixes are expected to land on the default branch and in the latest published container image.
 
 | Version line | Supported |
 |---|---|

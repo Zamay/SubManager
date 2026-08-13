@@ -65,7 +65,7 @@ export function getOccurrencesInMonth(
   month: number,
   cycles: Cycle[],
 ): Date[] {
-  if (sub.inactive) return [];
+  if (sub.inactive && !sub.cancellation_date) return [];
 
   const cycle = sub.expand?.cycle ?? cycles.find((c) => c.id === sub.cycle);
   const cycleName = cycle?.name ?? "Monthly";
@@ -132,6 +132,16 @@ export function getOccurrencesInMonth(
     const next = add(cursor);
     if (next.getTime() <= cursor.getTime()) break;
     cursor = next;
+  }
+
+  if (sub.cancellation_date) {
+    const datePart = sub.cancellation_date.split(/[T ]/)[0];
+    const parts = datePart.split("-");
+    if (parts.length >= 3) {
+      const [cy, cm, cd] = parts.map(Number);
+      const cancelDate = new Date(cy, cm - 1, cd, 23, 59, 59, 999);
+      return results.filter((d) => d <= cancelDate);
+    }
   }
 
   return results;

@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src=".github/assets/logo-main.png" alt="Zublo" width="90%" />
+  <img src=".github/assets/logo-main.png" alt="SubManager" width="90%" />
 </p>
 
 <p align="center">
@@ -21,15 +21,15 @@
 
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-1f6feb?style=flat-square" alt="Apache 2.0 License" /></a>
-  <a href="https://github.com/danielalves96/zublo/stargazers"><img src="https://img.shields.io/github/stars/danielalves96/zublo?style=flat-square" alt="GitHub stars" /></a>
-  <a href="https://github.com/danielalves96/zublo/issues"><img src="https://img.shields.io/github/issues/danielalves96/zublo?style=flat-square" alt="GitHub issues" /></a>
+  <a href="https://github.com/danielalves96/submanager/stargazers"><img src="https://img.shields.io/github/stars/danielalves96/submanager?style=flat-square" alt="GitHub stars" /></a>
+  <a href="https://github.com/danielalves96/submanager/issues"><img src="https://img.shields.io/github/issues/danielalves96/submanager?style=flat-square" alt="GitHub issues" /></a>
   <a href="#deploy-in-minutes"><img src="https://img.shields.io/badge/deploy-Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker deployment" /></a>
   <a href="https://pocketbase.io/"><img src="https://img.shields.io/badge/backend-PocketBase-111111?style=flat-square" alt="PocketBase" /></a>
   <a href="#ai-built-in"><img src="https://img.shields.io/badge/AI-built--in-0f766e?style=flat-square" alt="AI built in" /></a>
   <a href="#perfect-for"><img src="https://img.shields.io/badge/model-self--hosted-2f855a?style=flat-square" alt="Self-hosted" /></a>
 </p>
 
-Zublo is an open source subscription tracker for people who want every recurring payment in one place, full control over their data, and a deployment flow that takes minutes instead of a weekend.
+SubManager is an open source subscription tracker for people who want every recurring payment in one place, full control over their data, and a deployment flow that takes minutes instead of a weekend.
 
 It gives you a clean web UI, recurring payment visibility, reminders, calendar and statistics views, API access, and a Docker-first setup built for self-hosters.
 
@@ -58,7 +58,7 @@ If you want a focused alternative to bloated finance software or closed SaaS tra
 
 ## Perfect For
 
-| Use case | Why Zublo fits |
+| Use case | Why SubManager fits |
 |---|---|
 | Self-hosters | One container, SQLite persistence, no heavy platform requirements |
 | Homelab users | Small footprint, easy backup story, easy reverse proxy integration |
@@ -72,7 +72,7 @@ Demo screenshots
 
 
 <p align="center">
-  <img src="./.github/assets/dashboard.png" alt="Zublo dashboard demo" width="100%" />
+  <img src="./.github/assets/dashboard.png" alt="SubManager dashboard demo" width="100%" />
 </p>
 
 <p align="center">
@@ -109,7 +109,7 @@ Demo screenshots
 
 This is not a cosmetic AI checkbox.
 
-Zublo includes an AI layer that can work with your subscription data and support real product workflows:
+SubManager includes an AI layer that can work with your subscription data and support real product workflows:
 
 - AI-powered recommendations from your spending data
 - chat interface wired into app capabilities
@@ -123,7 +123,7 @@ Supported provider model includes:
 - Ollama
 - OpenAI-compatible endpoints such as OpenRouter, Groq, Mistral, and similar gateways
 
-That makes Zublo interesting not only as a self-hosted subscription tracker, but also as a practical example of an AI-enabled product that still keeps deployment and ownership simple.
+That makes SubManager interesting not only as a self-hosted subscription tracker, but also as a practical example of an AI-enabled product that still keeps deployment and ownership simple.
 
 ## Why It Feels Good To Self-Host
 
@@ -135,7 +135,7 @@ That makes Zublo interesting not only as a self-hosted subscription tracker, but
 | Docker-first packaging | Easy to run on VPS, NAS, mini-PC, or homelab |
 | Narrow product scope | Less maintenance drag than a general finance platform |
 
-## What Zublo Is Not
+## What SubManager Is Not
 
 - not a full accounting suite
 - not a bookkeeping platform
@@ -160,16 +160,16 @@ Create a `docker-compose.yml` like this:
 
 ```yaml
 services:
-  zublo:
-    image: ghcr.io/danielalves96/zublo:latest
-    container_name: zublo
+  submanager:
+    image: ghcr.io/danielalves96/submanager:latest
+    container_name: submanager
     restart: unless-stopped
     ports:
       - "9597:9597"
     environment:
       PB_ENCRYPTION_KEY: "change-me-in-production"
     volumes:
-      - ./zublo-data:/pb/pb_data
+      - ./submanager-data:/pb/pb_data
 ```
 
 Start it:
@@ -209,7 +209,7 @@ For non-Docker local development, the repository expects a PocketBase binary at 
 
 ## Architecture At A Glance
 
-Zublo is intentionally compact.
+SubManager is intentionally compact.
 
 - `apps/web` contains the React application
 - `apps/backend` contains PocketBase hooks, migrations, runtime assets, and backend behavior
@@ -261,7 +261,7 @@ For frontend-specific structure and page composition rules, see [apps/web/ARCHIT
 
 ## Contributing
 
-Zublo is still shaping its public open source surface. Good contributions right now are the ones that improve clarity, onboarding, maintainability, and narrowly scoped behavior.
+SubManager is still shaping its public open source surface. Good contributions right now are the ones that improve clarity, onboarding, maintainability, and narrowly scoped behavior.
 
 Start here:
 
@@ -272,13 +272,13 @@ Start here:
 
 ## Maintainer
 
-Zublo is maintained by Daniel Luiz Alves.
+SubManager is maintained by Daniel Luiz Alves.
 
 GitHub: `@danielalves96`
 
 ## License
 
-Zublo is licensed under Apache License 2.0.
+SubManager is licensed under Apache License 2.0.
 
 Copyright Daniel Luiz Alves.
 

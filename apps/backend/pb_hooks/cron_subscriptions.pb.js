@@ -35,7 +35,7 @@ cronAdd("updateNextPayment", "0 0 * * *", () => {
     $app.save(sub);
   }
 
-  console.log("[Zublo] updateNextPayment: processed " + subs.length + " subscriptions");
+  console.log("[SubManager] updateNextPayment: processed " + subs.length + " subscriptions");
 });
 
 
@@ -61,7 +61,7 @@ cronAdd("sendNotifications", "0 * * * *", () => {
       );
       for (const log of oldLogs) $app.delete(log);
     } catch (e) {
-      console.log("[Zublo] log cleanup error:", e);
+      console.log("[SubManager] log cleanup error:", e);
     }
   }
 
@@ -151,7 +151,7 @@ cronAdd("sendNotifications", "0 * * * *", () => {
         }
 
         const daysLabel = days === 0 ? "today" : "in " + days + " day(s)";
-        const title = "🔔 Zublo — Upcoming Payments";
+        const title = "🔔 SubManager — Upcoming Payments";
         let message = "**" + payerName + "** has upcoming payments (" + daysLabel + "):\n\n";
         for (const sub of subList) {
           message += "• **" + sub.name + "** — " + sub.currency + sub.price;
@@ -170,14 +170,14 @@ cronAdd("sendNotifications", "0 * * * *", () => {
             log.set("sent_date", todayStr);
             $app.save(log);
           } catch (e) {
-            console.log("[Zublo] log write error:", e);
+            console.log("[SubManager] log write error:", e);
           }
         }
       }
     }
   }
 
-  console.log("[Zublo] sendNotifications: completed for hour " + currentHour);
+  console.log("[SubManager] sendNotifications: completed for hour " + currentHour);
 });
 
 
@@ -249,7 +249,7 @@ cronAdd("sendCancellationNotifications", "0 * * * *", () => {
       if (dueSubs.length === 0) continue;
 
       const daysLabel = days === 0 ? "today" : "in " + days + " day(s)";
-      const title = "⚠️ Zublo — Upcoming Cancellations";
+      const title = "⚠️ SubManager — Upcoming Cancellations";
       let message = "Subscriptions being cancelled " + daysLabel + ":\n\n";
       for (const sub of dueSubs) {
         message += "• **" + sub.name + "** — cancels on " + sub.cancellation_date + "\n";
@@ -267,13 +267,13 @@ cronAdd("sendCancellationNotifications", "0 * * * *", () => {
           log.set("sent_date", todayStr);
           $app.save(log);
         } catch (e) {
-          console.log("[Zublo] cancel log write error:", e);
+          console.log("[SubManager] cancel log write error:", e);
         }
       }
     }
   }
 
-  console.log("[Zublo] sendCancellationNotifications: completed for hour " + currentHour);
+  console.log("[SubManager] sendCancellationNotifications: completed for hour " + currentHour);
 });
 
 
@@ -324,11 +324,11 @@ cronAdd("autoMarkPaid", "0 0 * * *", () => {
       $app.save(rec);
       created++;
     } catch (e) {
-      console.log("[Zublo] autoMarkPaid error for sub " + sub.id + ":", e);
+      console.log("[SubManager] autoMarkPaid error for sub " + sub.id + ":", e);
     }
   }
 
-  console.log("[Zublo] autoMarkPaid: created " + created + " payment records");
+  console.log("[SubManager] autoMarkPaid: created " + created + " payment records");
 });
 
 
@@ -415,14 +415,42 @@ cronAdd("overduePaymentReminders", "0 9 * * *", () => {
         logRec.set("sent_date", todayStr);
         $app.save(logRec);
       } catch (e) {
-        console.log("[Zublo] overdue log write error:", e);
+        console.log("[SubManager] overdue log write error:", e);
       }
 
       notified++;
     } catch (e) {
-      console.log("[Zublo] overduePaymentReminders error for sub " + sub.id + ":", e);
+      console.log("[SubManager] overduePaymentReminders error for sub " + sub.id + ":", e);
     }
   }
 
-  console.log("[Zublo] overduePaymentReminders: notified " + notified + " overdue payments");
+  console.log("[SubManager] overduePaymentReminders: notified " + notified + " overdue payments");
+});
+
+// ================================================================
+// CRON 9: Auto-Deactivate Subscriptions
+// ================================================================
+cronAdd("autoDeactivateSubscriptions", "0 0 * * *", () => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const todayStr = today.toISOString().split("T")[0];
+
+  const subs = $app.findRecordsByFilter(
+    "subscriptions",
+    "inactive = false && cancellation_date != '' && cancellation_date <= {:today}",
+    "",
+    0,
+    0,
+    { today: todayStr }
+  );
+
+  let deactivated = 0;
+  for (const sub of subs) {
+    sub.set("inactive", true);
+    sub.set("auto_renew", false);
+    $app.save(sub);
+    deactivated++;
+  }
+
+  console.log("[SubManager] autoDeactivateSubscriptions: deactivated " + deactivated + " subscriptions");
 });

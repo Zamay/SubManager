@@ -1,15 +1,16 @@
-name: zublo
+name: submanager
 services:
   app:
-    image: ghcr.io/danielalves96/zublo:latest
-    container_name: zublo
+    build: .
+    image: submanager:local
+    container_name: submanager
     restart: always
     ports:
       - "9597:9597"
     environment:
       PB_ENCRYPTION_KEY: ${PB_ENCRYPTION_KEY}
     volumes:
-      - /srv/apps/zublo/data:/pb/pb_data #change this path to your desired path
+      - /srv/apps/submanager/data:/pb/pb_data #change this path to your desired path
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:9597/api/health"]
       interval: 30s

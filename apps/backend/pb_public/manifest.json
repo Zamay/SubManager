@@ -1,6 +1,6 @@
 {
-  "name": "Zublo",
-  "short_name": "Zublo",
+  "name": "SubManager",
+  "short_name": "SubManager",
   "description": "Subscription Manager",
   "start_url": "/",
   "display": "standalone",

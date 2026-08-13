@@ -12,15 +12,15 @@ cronAdd("checkForUpdates", "0 0 * * 0", () => {
     if (!admin.get("update_notification")) return;
 
     const res = $http.send({
-      url: "https://api.github.com/repos/danielalves96/zublo/releases/latest",
+      url: "https://api.github.com/repos/danielalves96/submanager/releases/latest",
       method: "GET",
-      headers: { "User-Agent": "Zublo" },
+      headers: { "User-Agent": "SubManager" },
     });
 
     if (res.statusCode === 200 && res.json && res.json.tag_name) {
-      console.log("[Zublo] Latest version available: " + res.json.tag_name);
+      console.log("[SubManager] Latest version available: " + res.json.tag_name);
     }
   } catch (err) {
-    console.log("[Zublo] checkForUpdates error:", err);
+    console.log("[SubManager] checkForUpdates error:", err);
   }
 });

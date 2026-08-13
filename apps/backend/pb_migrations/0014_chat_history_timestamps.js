@@ -63,7 +63,7 @@ migrate(
       }
     }
 
-    console.log("[Zublo] Migration 0014: chat timestamp fields ensured");
+    console.log("[SubManager] Migration 0014: chat timestamp fields ensured");
   },
   (app) => {
     var convCol = app.findCollectionByNameOrId("chat_conversations");

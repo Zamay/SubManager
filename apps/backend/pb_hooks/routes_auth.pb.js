@@ -1,7 +1,7 @@
 /// <reference path="../pb_data/types.d.ts" />
 
 /**
- * Zublo — Custom API Routes
+ * SubManager — Custom API Routes
  *
  * Endpoints that extend PocketBase's built-in CRUD:
  * - Logo search (Google/Brave scraping)
@@ -111,10 +111,10 @@ routerAdd('POST', '/api/auth/totp/setup', function (e) {
   var email = String(user.get('email') || e.auth.id);
   var a32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
   var secret = $security.randomStringWithAlphabet(32, a32);
-  var label = encodeURIComponent('Zublo:' + email);
+  var label = encodeURIComponent('SubManager:' + email);
   var uri = 'otpauth://totp/' + label +
     '?secret=' + secret +
-    '&issuer=Zublo&algorithm=SHA1&digits=6&period=30';
+    '&issuer=SubManager&algorithm=SHA1&digits=6&period=30';
 
   var bc = generateBackupCodes();
   return e.json(200, { secret: secret, otpauthUri: uri, backupCodes: bc });

@@ -5,7 +5,7 @@ migrate(
     var col = app.findCollectionByNameOrId("api_keys");
     col.fields.add(new TextField({ name: "created_at" }));
     app.save(col);
-    console.log("[Zublo] Migration 0013: added created_at to api_keys");
+    console.log("[SubManager] Migration 0013: added created_at to api_keys");
   },
   (app) => {
     var col = app.findCollectionByNameOrId("api_keys");

@@ -12,8 +12,8 @@ const migrationsDir = resolve(backendRoot, "pb_migrations");
 const publicDir = resolve(backendRoot, "pb_public");
 
 const DEFAULT_PASSWORD = "Password123!";
-const DEFAULT_ADMIN_EMAIL = "integration-admin@zublo.test";
-const DEFAULT_SUPERUSER_EMAIL = "integration-superuser@zublo.test";
+const DEFAULT_ADMIN_EMAIL = "integration-admin@submanager.test";
+const DEFAULT_SUPERUSER_EMAIL = "integration-superuser@submanager.test";
 
 export interface AuthRecord {
   id: string;
@@ -78,7 +78,7 @@ export class PocketBaseIntegrationHarness {
     await this.stop();
 
     this.logs = [];
-    this.dataDir = await mkdtemp(join(tmpdir(), "zublo-pb-integration-"));
+    this.dataDir = await mkdtemp(join(tmpdir(), "submanager-pb-integration-"));
 
     await this.runPocketBaseCommand([
       "--dir",

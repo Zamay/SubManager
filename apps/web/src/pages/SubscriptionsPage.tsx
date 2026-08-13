@@ -131,7 +131,7 @@ export function SubscriptionsPage() {
         const url = URL.createObjectURL(blob);
         const anchor = document.createElement("a");
         anchor.href = url;
-        anchor.download = "zublo-subscriptions.json";
+        anchor.download = "submanager-subscriptions.json";
         anchor.click();
         URL.revokeObjectURL(url);
         return;
@@ -141,7 +141,7 @@ export function SubscriptionsPage() {
       const worksheet = XLSX.utils.json_to_sheet(data.subscriptions);
       const workbook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workbook, worksheet, "Subscriptions");
-      XLSX.writeFile(workbook, "zublo-subscriptions.xlsx");
+      XLSX.writeFile(workbook, "submanager-subscriptions.xlsx");
     } catch {
       toast.error(t("unknown_error"));
     }

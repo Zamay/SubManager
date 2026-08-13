@@ -18,16 +18,16 @@ describe("pb", () => {
     }));
     vi.stubGlobal("window", {
       location: {
-        origin: "https://zublo.example.com",
+        origin: "https://submanager.example.com",
       },
     });
 
     const { default: pb } = await import("./pb");
 
-    expect(PocketBase).toHaveBeenCalledWith("https://zublo.example.com");
+    expect(PocketBase).toHaveBeenCalledWith("https://submanager.example.com");
     expect(autoCancellation).toHaveBeenCalledWith(false);
     expect(pb).toMatchObject({
-      baseUrl: "https://zublo.example.com",
+      baseUrl: "https://submanager.example.com",
     });
   });
 

@@ -16,7 +16,7 @@ function buildIcalEvent(event) {
   const dateStr = formatIcalDate(event.nextPayment);
   return [
     "BEGIN:VEVENT",
-    "UID:" + event.id + "@zublo",
+    "UID:" + event.id + "@submanager",
     "DTSTART;VALUE=DATE:" + dateStr,
     "DTEND;VALUE=DATE:" + dateStr,
     "SUMMARY:" + event.name + " - " + event.currencySymbol + event.price,

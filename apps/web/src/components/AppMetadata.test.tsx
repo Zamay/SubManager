@@ -22,7 +22,7 @@ describe("AppMetadata", () => {
   it("sets the document title on mount", () => {
     render(<AppMetadata />);
     // The title includes app_name and meta_subtitle as defaultValue fallbacks
-    expect(document.title).toContain("Zublo");
+    expect(document.title).toContain("SubManager");
   });
 
   it("sets meta description on mount", () => {
@@ -108,7 +108,7 @@ describe("AppMetadata", () => {
     // Should update in-place, not add a new element
     const metas = document.head.querySelectorAll('meta[name="application-name"]');
     expect(metas.length).toBe(1);
-    expect(metas[0].getAttribute("content")).toBe("Zublo");
+    expect(metas[0].getAttribute("content")).toBe("SubManager");
   });
 
   // property selector branch: meta[property="..."] → meta.setAttribute("property", ...)
@@ -123,7 +123,7 @@ describe("AppMetadata", () => {
     const meta = document.head.querySelector('meta[property="og:title"]');
     expect(meta).not.toBeNull();
     expect(meta?.getAttribute("property")).toBe("og:title");
-    expect(meta?.getAttribute("content")).toBe("Zublo");
+    expect(meta?.getAttribute("content")).toBe("SubManager");
   });
 
   // neither-selector branch: a selector that is neither meta[name="] nor meta[property="]

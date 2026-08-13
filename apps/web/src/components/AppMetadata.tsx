@@ -30,7 +30,7 @@ export function AppMetadata() {
   const { t, i18n } = useTranslation();
 
   useEffect(() => {
-    const appName = t("app_name", { defaultValue: "Zublo" });
+    const appName = t("app_name", { defaultValue: "SubManager" });
     const subtitle = t("meta_subtitle", {
       defaultValue: "Self-hosted subscription tracking with AI that is actually useful.",
     });

@@ -1,7 +1,7 @@
 /// <reference path="../pb_data/types.d.ts" />
 
 /**
- * Zublo — User Onboarding Hook
+ * SubManager — User Onboarding Hook
  *
  * After a new user is created, generates default per-user data:
  * - 17 default categories
@@ -129,7 +129,7 @@ onRecordAfterCreateSuccess((e) => {
     $app.save(record);
   }
 
-  console.log("[Zublo] Onboarding complete for user " + userId);
+  console.log("[SubManager] Onboarding complete for user " + userId);
 
   return e.next();
 }, "users");

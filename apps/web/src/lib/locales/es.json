@@ -1,5 +1,5 @@
 {
-  "app_name": "Zublo",
+  "app_name": "SubManager",
   "meta_subtitle": "Suscripciones autohospedadas con IA integrada.",
   "meta_description": "Realice un seguimiento de los pagos recurrentes, administre suscripciones y utilice flujos de trabajo de IA integrados con una aplicación Docker autohospedada.",
   "login": "Iniciar sesión",
@@ -608,9 +608,9 @@
   "reset_email_enter": "Ingrese su correo electrónico para recibir un enlace de restablecimiento de contraseña.",
   "reset_email_sent": "¡Correo de restablecimiento enviado! Revise su bandeja de entrada.",
   "chat": "Charlar",
-  "chat.title": "Chat con IA de Zublo",
+  "chat.title": "Chat con IA de SubManager",
   "chat.subtitle": "Tu asistente financiero inteligente",
-  "chat.welcome": "¡Hola! Soy el asistente Zublo, tu experto en todo lo relacionado con esta aplicación.\n\nPuedo **administrar directamente tus datos**: crear, editar o eliminar suscripciones, categorías, métodos de pago, miembros del hogar y monedas.\n\nTambién puedo responder preguntas, generar informes de gastos y guiarlo paso a paso a través de cualquier función. ¿Cómo puedo ayudarte hoy?",
+  "chat.welcome": "¡Hola! Soy el asistente SubManager, tu experto en todo lo relacionado con esta aplicación.\n\nPuedo **administrar directamente tus datos**: crear, editar o eliminar suscripciones, categorías, métodos de pago, miembros del hogar y monedas.\n\nTambién puedo responder preguntas, generar informes de gastos y guiarlo paso a paso a través de cualquier función. ¿Cómo puedo ayudarte hoy?",
   "chat.placeholder": "Pregúntame cualquier cosa o solicita una acción...",
   "chat.new_conversation": "Nueva conversación",
   "chat.ai_thinking": "La IA está pensando...",

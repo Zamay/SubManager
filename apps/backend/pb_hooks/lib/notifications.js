@@ -98,7 +98,7 @@ function sendServerChan(key, title, message) {
 
 function sendEmail(app, toEmail, subject, body) {
   const message = new MailerMessage({
-    from: { address: app.settings().meta.senderAddress || "noreply@zublo.app" },
+    from: { address: app.settings().meta.senderAddress || "noreply@submanager.app" },
     to: [{ address: toEmail }],
     subject: subject,
     html: body,
@@ -113,47 +113,47 @@ function sendEmail(app, toEmail, subject, body) {
 function dispatchToAllProviders(app, notifConfig, title, message, subsData) {
   if (notifConfig.getBool("email_enabled")) {
     const to = notifConfig.getString("email_to");
-    if (to) try { sendEmail(app, to, title, message); } catch (e) { console.log("[Zublo] email err:", e); }
+    if (to) try { sendEmail(app, to, title, message); } catch (e) { console.log("[SubManager] email err:", e); }
   }
   if (notifConfig.getBool("discord_enabled")) {
     const url = notifConfig.getString("discord_webhook_url");
-    if (url) try { sendDiscord(url, title, message); } catch (e) { console.log("[Zublo] discord err:", e); }
+    if (url) try { sendDiscord(url, title, message); } catch (e) { console.log("[SubManager] discord err:", e); }
   }
   if (notifConfig.getBool("telegram_enabled")) {
     const token = notifConfig.getString("telegram_bot_token");
     const chatId = notifConfig.getString("telegram_chat_id");
-    if (token && chatId) try { sendTelegram(token, chatId, message); } catch (e) { console.log("[Zublo] telegram err:", e); }
+    if (token && chatId) try { sendTelegram(token, chatId, message); } catch (e) { console.log("[SubManager] telegram err:", e); }
   }
   if (notifConfig.getBool("gotify_enabled")) {
     const url = notifConfig.getString("gotify_url");
     const token = notifConfig.getString("gotify_token");
-    if (url && token) try { sendGotify(url, token, title, message); } catch (e) { console.log("[Zublo] gotify err:", e); }
+    if (url && token) try { sendGotify(url, token, title, message); } catch (e) { console.log("[SubManager] gotify err:", e); }
   }
   if (notifConfig.getBool("pushover_enabled")) {
     const userKey = notifConfig.getString("pushover_user_key");
     const apiToken = notifConfig.getString("pushover_api_token");
-    if (userKey && apiToken) try { sendPushover(userKey, apiToken, title, message); } catch (e) { console.log("[Zublo] pushover err:", e); }
+    if (userKey && apiToken) try { sendPushover(userKey, apiToken, title, message); } catch (e) { console.log("[SubManager] pushover err:", e); }
   }
   if (notifConfig.getBool("ntfy_enabled")) {
     const url = notifConfig.getString("ntfy_url");
     const topic = notifConfig.getString("ntfy_topic");
-    if (topic) try { sendNtfy(url, topic, title, message); } catch (e) { console.log("[Zublo] ntfy err:", e); }
+    if (topic) try { sendNtfy(url, topic, title, message); } catch (e) { console.log("[SubManager] ntfy err:", e); }
   }
   if (notifConfig.getBool("pushplus_enabled")) {
     const token = notifConfig.getString("pushplus_token");
-    if (token) try { sendPushPlus(token, title, message); } catch (e) { console.log("[Zublo] pushplus err:", e); }
+    if (token) try { sendPushPlus(token, title, message); } catch (e) { console.log("[SubManager] pushplus err:", e); }
   }
   if (notifConfig.getBool("mattermost_enabled")) {
     const url = notifConfig.getString("mattermost_webhook_url");
-    if (url) try { sendMattermost(url, message); } catch (e) { console.log("[Zublo] mattermost err:", e); }
+    if (url) try { sendMattermost(url, message); } catch (e) { console.log("[SubManager] mattermost err:", e); }
   }
   if (notifConfig.getBool("webhook_enabled")) {
     const url = notifConfig.getString("webhook_url");
-    if (url) try { sendWebhookNotification(url, { title, message, subscriptions: subsData }); } catch (e) { console.log("[Zublo] webhook err:", e); }
+    if (url) try { sendWebhookNotification(url, { title, message, subscriptions: subsData }); } catch (e) { console.log("[SubManager] webhook err:", e); }
   }
   if (notifConfig.getBool("serverchan_enabled")) {
     const key = notifConfig.getString("serverchan_send_key");
-    if (key) try { sendServerChan(key, title, message); } catch (e) { console.log("[Zublo] serverchan err:", e); }
+    if (key) try { sendServerChan(key, title, message); } catch (e) { console.log("[SubManager] serverchan err:", e); }
   }
 }
 

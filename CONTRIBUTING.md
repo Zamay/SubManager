@@ -1,6 +1,6 @@
-# Contributing to Zublo
+# Contributing to SubManager
 
-Thanks for considering a contribution to Zublo.
+Thanks for considering a contribution to SubManager.
 
 This project is still in an early open-source phase, so the best contributions are the ones that improve clarity, onboarding, reliability of the repository, and focused product behavior without creating large review overhead.
 
@@ -92,7 +92,7 @@ Please do not commit:
 
 - secrets or filled `.env` files
 - local databases
-- generated archives such as `zublo.tar`
+- generated archives such as `submanager.tar`
 - personal IDE settings
 - unrelated lockfile churn outside the scope of your change
 

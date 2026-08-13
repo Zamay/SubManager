@@ -170,7 +170,7 @@ export function CalendarPage() {
       const url = window.URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = "zublo.ics";
+      anchor.download = "submanager.ics";
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();

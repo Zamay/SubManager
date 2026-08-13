@@ -1,5 +1,5 @@
 {
-  "app_name": "Zublo",
+  "app_name": "SubManager",
   "meta_subtitle": "Controle assinaturas com IA integrada.",
   "meta_description": "Acompanhe pagamentos recorrentes, gerencie assinaturas e use fluxos com IA em um app self-hosted com Docker.",
   "login": "Entrar",
@@ -608,9 +608,9 @@
   "get_free_api_key": "Obtenha uma chave de API gratuita",
   "go_to_settings": "Vá para Configurações",
   "chat": "Bater papo",
-  "chat.title": "Zublo Chat com IA",
+  "chat.title": "SubManager Chat com IA",
   "chat.subtitle": "Seu assistente financeiro inteligente",
-  "chat.welcome": "Olá! Sou o Assistente do Zublo — seu especialista em tudo neste app.\n\nPosso **gerenciar seus dados diretamente**: criar, editar ou excluir assinaturas, categorias, métodos de pagamento, membros do domicílio e moedas.\n\nTambém posso responder perguntas, gerar relatórios de gastos e te guiar passo a passo por qualquer funcionalidade. Como posso te ajudar hoje?",
+  "chat.welcome": "Olá! Sou o Assistente do SubManager — seu especialista em tudo neste app.\n\nPosso **gerenciar seus dados diretamente**: criar, editar ou excluir assinaturas, categorias, métodos de pagamento, membros do domicílio e moedas.\n\nTambém posso responder perguntas, gerar relatórios de gastos e te guiar passo a passo por qualquer funcionalidade. Como posso te ajudar hoje?",
   "chat.placeholder": "Pergunte qualquer coisa ou solicite uma ação...",
   "chat.new_conversation": "Nova conversa",
   "chat.ai_thinking": "IA pensando...",

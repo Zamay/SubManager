@@ -135,7 +135,7 @@ routerAdd("POST", "/api/cron/{job}", function(e) {
           var pname = "You";
           if (pid !== "default") { try { pname = $app.findRecordById("household", pid).getString("name"); } catch(_) {} }
           var dl = days === 0 ? "today" : "in " + days + " day(s)";
-          var title = "🔔 Zublo — Upcoming Payments";
+          var title = "🔔 SubManager — Upcoming Payments";
           var msg = "**" + pname + "** has upcoming payments (" + dl + "):\n\n";
           for (var mi = 0; mi < subList.length; mi++) msg += "• **" + subList[mi].name + "** — " + subList[mi].currency + subList[mi].price + " (due: " + subList[mi].next_payment + ")\n";
           notifHelpers.dispatchToAllProviders($app, notifConfig, title, msg, subList);
@@ -197,7 +197,7 @@ routerAdd("POST", "/api/cron/{job}", function(e) {
             else { var lc = $app.findCollectionByNameOrId("exchange_log"); var lr = new Record(lc); lr.set("last_update", new Date().toISOString()); $app.save(lr); }
           } catch(_) {}
         }
-      } catch(err) { console.log("[Zublo] manual updateExchange error:", err); }
+      } catch(err) { console.log("[SubManager] manual updateExchange error:", err); }
     }
 
     return e.json(200, { message: "update_exchange_rates: updated " + updated + " rate(s)" });
@@ -241,7 +241,7 @@ routerAdd("POST", "/api/cron/{job}", function(e) {
       var admins = $app.findRecordsByFilter("admin_settings", "", "", 1, 0);
       if (admins.length === 0) return e.json(200, { message: "check_updates: no admin_settings record found" });
       if (!admins[0].get("update_notification")) return e.json(200, { message: "check_updates: update notifications are disabled" });
-      var res = $http.send({ url: "https://api.github.com/repos/danielalves96/zublo/releases/latest", method: "GET", headers: { "User-Agent": "Zublo" } });
+      var res = $http.send({ url: "https://api.github.com/repos/danielalves96/submanager/releases/latest", method: "GET", headers: { "User-Agent": "SubManager" } });
       if (res.statusCode === 200 && res.json && res.json.tag_name) {
         try { admins[0].set("latest_version", res.json.tag_name); $app.save(admins[0]); } catch(_) {}
         return e.json(200, { message: "check_updates: latest version is " + res.json.tag_name });

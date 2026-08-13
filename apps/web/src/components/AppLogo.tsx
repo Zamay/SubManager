@@ -5,35 +5,19 @@ interface LogoProps {
 }
 
 function BrandMark({
-  maskSrc,
+  src,
   label,
-  aspectRatio,
   className,
 }: {
-  maskSrc: string;
+  src: string;
   label: string;
-  aspectRatio: string;
   className?: string;
 }) {
   return (
-    <span
-      role="img"
-      aria-label={label}
-      className={cn(
-        "inline-block shrink-0 select-none bg-current text-primary",
-        className,
-      )}
-      style={{
-        aspectRatio,
-        WebkitMaskImage: `url(${maskSrc})`,
-        maskImage: `url(${maskSrc})`,
-        WebkitMaskRepeat: "no-repeat",
-        maskRepeat: "no-repeat",
-        WebkitMaskPosition: "center",
-        maskPosition: "center",
-        WebkitMaskSize: "contain",
-        maskSize: "contain",
-      }}
+    <img
+      src={src}
+      alt={label}
+      className={cn("inline-block shrink-0 select-none object-contain", className)}
     />
   );
 }
@@ -41,9 +25,8 @@ function BrandMark({
 export function LogoIcon({ className }: LogoProps) {
   return (
     <BrandMark
-      maskSrc="/assets/logos/logo.svg"
-      label="Zublo logo"
-      aspectRatio="816 / 829"
+      src="/assets/logos/logo.png"
+      label="SubManager logo"
       className={className}
     />
   );
@@ -52,9 +35,8 @@ export function LogoIcon({ className }: LogoProps) {
 export function LogoWithName({ className }: LogoProps) {
   return (
     <BrandMark
-      maskSrc="/assets/logos/logo-name-vertical.svg"
-      label="Zublo"
-      aspectRatio="3224 / 829"
+      src="/assets/logos/logo-name-vertical.png"
+      label="SubManager"
       className={className}
     />
   );
